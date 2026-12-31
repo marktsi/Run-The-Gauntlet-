@@ -1295,7 +1295,7 @@ if(VO.ok){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
 const VO_RATE = .86, VO_GAP = .55;
 // tidies symbols and short forms for speech
 function sayText(s){
-  return s.replace(/(\d)\s*v\s*(\d)/g, '$1 v $2').replace(/(\d)\s*\+\s*(\d)/g, '$1 plus $2')
+  return s.replace(/(\d)\s*v\s*(?=\d)/gi, '$1 vee ').replace(/(\d)\s*\+\s*(\d)/g, '$1 plus $2')
     .replace(/(\d)\s*[–-]\s*(\d)(?=\s*(?:yards?|yds?|m|metres|seconds|secs?|min|minutes|touch|touches|players|passes|times|reps)\b)/g, '$1 to $2')
     .replace(/\b1-2\b/g, 'one two').replace(/(\d)\s*[×x]\s*(\d)/g, '$1 by $2').replace(/\s*×\s*/g, ' by ')
     .replace(/\byds\b/g, 'yards').replace(/\byd\b/g, 'yard').replace(/(\d)\s*m\b/g, '$1 metres').replace(/\bGKs\b/g, 'keepers').replace(/\bGK\b/g, 'keeper')
